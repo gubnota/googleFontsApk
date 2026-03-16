@@ -12,22 +12,34 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.arabicfont.R
+import androidx.compose.ui.text.googlefonts.Font
+import androidx.compose.ui.text.googlefonts.GoogleFont
 
-// Alexandria: Great for large, modern display headings
+val provider = GoogleFont.Provider(
+    providerAuthority = "com.google.android.gms.fonts",
+    providerPackage = "com.google.android.gms",
+    certificates = R.array.com_google_android_gms_fonts_certs
+)
 val AlexandriaFont = FontFamily(
-    Font(R.font.alexandria, FontWeight.Bold),
-    Font(R.font.alexandria, FontWeight.Normal)
+    Font(googleFont = GoogleFont("Alexandria"), fontProvider = provider, weight = FontWeight.Bold),
+    Font(googleFont = GoogleFont("Alexandria"), fontProvider = provider, weight = FontWeight.Normal)
 )
 
-// Noto Kufi: Great for clean, secondary headings and UI labels
 val NotoKufiFont = FontFamily(
-    Font(R.font.noto_kufi_arabic, FontWeight.Bold),
-    Font(R.font.noto_kufi_arabic, FontWeight.Normal)
+    Font(googleFont = GoogleFont("Noto Kufi Arabic"), fontProvider = provider, weight = FontWeight.Bold),
+    Font(googleFont = GoogleFont("Noto Kufi Arabic"), fontProvider = provider, weight = FontWeight.Normal)
+)
+val RobotoFont = FontFamily(
+    Font(googleFont = GoogleFont("Roboto"), fontProvider = provider, weight = FontWeight.Bold),
+    Font(googleFont = GoogleFont("Roboto"), fontProvider = provider, weight = FontWeight.Normal)
+)
+val InterFont = FontFamily(
+    Font(googleFont = GoogleFont("Inter"), fontProvider = provider, weight = FontWeight.Bold),
+    Font(googleFont = GoogleFont("Inter"), fontProvider = provider, weight = FontWeight.Normal)
 )
 
 val AppTypography = Typography(
